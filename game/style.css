@@ -1,0 +1,138 @@
+:root {
+--ink: #10233b;
+--paper: #f4f8fc;
+--crimson: #c12745;
+--gold: #e8a91c;
+--teal: #0e7c86;
+--navy: #0b1d33;
+--line: #c9d9e8;
+}
+* { box-sizing: border-box; }
+body {
+margin: 0;
+min-height: 100vh;
+background: radial-gradient(1100px 520px at 50% -120px, #1d4d73 0%, #0b1d33 58%, #061222 100%);
+color: var(--ink);
+font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 12px 16px 14px; }
+#scorebar {
+display: flex; align-items: center; gap: 18px;
+background: linear-gradient(180deg, #ffffff, #e8f1f9);
+border: 1px solid #b8cfe4; border-radius: 16px;
+padding: 10px 16px; box-shadow: 0 10px 28px rgba(0,0,0,.35);
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 248px; }
+.brand-mark {
+width: 52px; height: 52px; border-radius: 50%;
+display: grid; place-items: center;
+background: conic-gradient(from 210deg, #c12745 0 33%, #f4f8fc 33% 55%, #1d6fb8 55% 82%, #e8a91c 82% 100%);
+color: #fff; font-weight: 800; font-size: 15px;
+text-shadow: 0 1px 3px rgba(0,0,0,.55);
+border: 3px solid #10233b;
+}
+.brand h1 { margin: 0; font-size: 23px; letter-spacing: .02em; }
+.brand p { margin: 1px 0 0; font-size: 12px; color: #4a637e; }
+#matchboard { flex: 1; min-width: 0; }
+.score-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.score-table th, .score-table td {
+padding: 3px 6px; text-align: center; border-bottom: 1px solid var(--line);
+white-space: nowrap;
+}
+.score-table th { color: #55708c; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.score-table .team-name { text-align: left; font-weight: 800; font-size: 15px; }
+.score-table .total { font-size: 20px; font-weight: 900; }
+.score-table .current-end { background: #fff3cf; border-radius: 6px; }
+.hammer { color: var(--gold); font-size: 16px; }
+.stone-pips { letter-spacing: 2px; font-size: 11px; }
+.head-actions { display: flex; flex-direction: column; gap: 6px; }
+button {
+font: inherit; cursor: pointer;
+border: 1px solid #9db9d4; border-radius: 10px;
+background: #fff; color: var(--ink);
+padding: 6px 12px; font-weight: 700; font-size: 13px;
+}
+button:hover { background: #eaf3fb; border-color: #5b87ad; }
+button:focus-visible { outline: 3px solid #e8a91c; outline-offset: 2px; }
+button.primary { background: var(--crimson); border-color: #8f1c33; color: #fff; }
+button.primary:hover { background: #d92f50; }
+button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+#stage-wrap {
+position: relative; margin-top: 12px;
+border-radius: 18px; overflow: hidden;
+box-shadow: 0 18px 44px rgba(0,0,0,.45);
+border: 1px solid #33506e;
+background: #dcecf8;
+}
+#rink { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+#banner {
+position: absolute; left: 50%; top: 34px; transform: translateX(-50%);
+background: rgba(8, 26, 45, .92); color: #fff;
+padding: 12px 26px; border-radius: 14px; text-align: center;
+border: 1px solid rgba(255,255,255,.35);
+box-shadow: 0 12px 30px rgba(0,0,0,.4);
+pointer-events: none; max-width: 86%;
+}
+#banner h2 { margin: 0; font-size: 30px; letter-spacing: .02em; }
+#banner p { margin: 3px 0 0; font-size: 14px; color: #cfe3f5; }
+#overlay {
+position: absolute; inset: 0; display: none;
+align-items: center; justify-content: center;
+background: rgba(5, 18, 33, .55); backdrop-filter: blur(2px);
+}
+#overlay.open { display: flex; }
+.panel {
+width: min(880px, 94%); max-height: 94%; overflow: auto;
+background: linear-gradient(180deg, #ffffff, #edf4fb);
+border-radius: 20px; padding: 24px 30px;
+box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+.panel h2 { margin: 0 0 4px; font-size: 32px; }
+.panel h3 { margin: 18px 0 8px; font-size: 16px; text-transform: uppercase; letter-spacing: .1em; color: #55708c; }
+.panel p { line-height: 1.5; margin: 6px 0; }
+.mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+.mode-card {
+text-align: left; padding: 14px 16px; border-radius: 14px;
+background: #fff; border: 2px solid #c9d9e8; height: 100%;
+}
+.mode-card strong { display: block; font-size: 17px; margin-bottom: 4px; }
+.mode-card span { font-size: 13px; color: #4a637e; line-height: 1.45; display: block; }
+.mode-card:hover { border-color: var(--crimson); }
+.choice-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+#controlbar {
+display: grid; grid-template-columns: 300px 1fr 340px; gap: 12px; margin-top: 12px;
+}
+#controlbar section {
+background: linear-gradient(180deg, #ffffff, #eaf2fa);
+border: 1px solid #b8cfe4; border-radius: 14px;
+padding: 9px 14px; min-height: 88px;
+box-shadow: 0 8px 22px rgba(0,0,0,.28);
+}
+.card-title { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #55708c; }
+.turn-big { font-size: 20px; font-weight: 900; margin: 3px 0; }
+.turn-sub { font-size: 13px; color: #4a637e; line-height: 1.45; }
+.weight-meter {
+height: 16px; border-radius: 8px; margin: 8px 0 4px;
+background: linear-gradient(90deg, #7fc4e8 0 16%, #3f9e63 16% 27%, #8fd0a8 27% 47%, #e8a91c 47% 69%, #c12745 69% 100%);
+position: relative; border: 1px solid #8fb0cc;
+}
+.weight-needle {
+position: absolute; top: -4px; width: 4px; height: 22px;
+background: #10233b; border-radius: 2px; transform: translateX(-2px);
+}
+.weight-scale { display: flex; justify-content: space-between; font-size: 11px; color: #55708c; font-weight: 700; }
+.shot-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+#commentary-card ul { margin: 4px 0 0; padding-left: 16px; font-size: 13px; line-height: 1.5; color: #28425e; }
+#commentary-card li:first-child { font-weight: 800; color: var(--ink); }
+.sweep-alert {
+display: inline-block; background: var(--crimson); color: #fff; font-weight: 900;
+padding: 3px 12px; border-radius: 999px; letter-spacing: .06em;
+animation: pulse .5s infinite alternate;
+}
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.07); } }
+@media (max-width: 900px) {
+#scorebar { flex-wrap: wrap; }
+#controlbar { grid-template-columns: 1fr; }
+.mode-grid { grid-template-columns: 1fr; }
+.brand { min-width: 0; }
+}
